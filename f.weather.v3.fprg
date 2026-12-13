@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="f.weather"/>
+        <attribute name="authors" value="free-d8d7296d"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-13 11:50:19 "/>
+        <attribute name="created" value="ZnJlZS1kOGQ3Mjk2ZDtQQy0wNjsyMDI2LTEyLTEzOyIwOTozMDo1MSAiOzI1MTk="/>
+        <attribute name="edited" value="ZnJlZS1kOGQ3Mjk2ZDtQQy0wNjsyMDI2LTEyLTEzOyIxMTo1MDoxOSAiOzM7MjYyOA=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="days, temp" type="Integer" array="False" size=""/>
+            <declare name="avg" type="Real" array="False" size=""/>
+            <declare name="total" type="Integer" array="False" size=""/>
+            <declare name="high, low" type="Integer" array="False" size=""/>
+            <declare name="day, frosty, warmest" type="Integer" array="False" size=""/>
+            <assign variable="total" expression="0"/>
+            <assign variable="frosty" expression="0"/>
+            <output expression="&quot;c&#1082;&#1086;&#1083;&#1100;&#1082;&#1086; &#1076;&#1085;&#1077;&#1081; ?&quot;" newline="True"/>
+            <input variable="days"/>
+            <while expression="days &lt;1 or days &gt;31">
+                <output expression="&quot;&#1076;&#1085;&#1077;&#1081; &#1076;&#1086;&#1083;&#1078;&#1085;&#1086; &#1073;&#1099;&#1090;&#1100; &#1086;&#1090; 1 &#1076;&#1086; 31&quot;" newline="True"/>
+                <input variable="days"/>
+            </while>
+            <for variable="day" start="1" end="days" direction="inc" step="1">
+                <output expression="&quot;&#1042;&#1074;&#1077;&#1076;&#1080;&#1090;&#1077; &#1090;&#1077;&#1084;&#1087;&#1077;&#1088;&#1072;&#1090;&#1091;&#1088;&#1091;&quot;" newline="True"/>
+                <input variable="temp"/>
+                <while expression="temp &lt;-50 or temp &gt;50">
+                    <output expression="&quot;&#1090;&#1072;&#1082;&#1086;&#1081; &#1090;&#1077;&#1084;&#1087;&#1077;&#1088;&#1072;&#1090;&#1091;&#1088;&#1099; &#1085;&#1077;&#1090;&quot;" newline="True"/>
+                    <input variable="temp"/>
+                </while>
+                <if expression="day==1">
+                    <then>
+                        <assign variable="high" expression="temp"/>
+                        <assign variable="low" expression="temp"/>
+                        <assign variable="warmest" expression="1"/>
+                    </then>
+                    <else>
+                        <if expression="temp &gt; high">
+                            <then>
+                                <assign variable="high" expression="temp"/>
+                                <assign variable="warmest" expression="day"/>
+                            </then>
+                            <else/>
+                        </if>
+                        <if expression="temp &lt; low">
+                            <then>
+                                <assign variable="low" expression="temp"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
+                <if expression="temp &lt; 0">
+                    <then>
+                        <assign variable="frosty" expression="frosty + 1"/>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="total" expression="total + temp"/>
+            </for>
+            <assign variable="avg" expression="total/days"/>
+            <output expression="&quot;&#1089;&#1088;&#1077;&#1076;&#1085;&#1103;&#1103;:&quot;&amp; avg" newline="True"/>
+            <output expression="&quot;&#1052;&#1072;&#1082;&#1089;:&quot; &amp; high" newline="True"/>
+            <output expression="&quot;&#1052;&#1080;&#1085;: &quot; &amp; low" newline="True"/>
+            <output expression="&quot;&#1052;&#1086;&#1088;&#1086;&#1079;&#1085;&#1099;&#1093; &#1076;&#1085;&#1077;&#1081;:&quot; &amp; frosty" newline="True"/>
+            <output expression="&quot;&#1057;&#1072;&#1084;&#1099;&#1081; &#1090;&#1077;&#1087;&#1083;&#1099;&#1081; &#1076;&#1077;&#1085;&#1100;:&quot; &amp; warmest" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
